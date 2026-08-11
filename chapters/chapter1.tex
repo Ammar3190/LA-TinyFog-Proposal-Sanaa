@@ -1,0 +1,66 @@
+\proposalchapter{Introduction}
+
+\section{Overview}
+
+Cyber-physical systems connect computation with physical processes through sensing, communication, decision making, and actuation. Their correctness depends not only on prediction accuracy, but also on when a result becomes available. A semantically correct result may be operationally useless when it arrives after the control, protection, diagnosis, or alert deadline. This timing pressure motivates movement from cloud-only AI toward a continuum of microcontrollers, embedded edge nodes, fog servers, and cloud resources.
+
+\section{The Problem Statement}
+
+Existing research usually optimizes model compression, early exits, partitioning, offloading, or fog scheduling separately. Average latency is often minimized under exact or static assumptions, while activation expansion, encoding cost, queue bursts, cold starts, cache misses, security overhead, stale telemetry, and failure recovery are omitted. Consequently, an execution plan may appear efficient but violate memory, minimum accuracy, privacy, reliability, or deadline requirements. The research problem is therefore how to select and revise a safe execution plan across heterogeneous Tiny Edge, fog, and cloud resources under uncertainty.
+
+\section{Research Questions}
+
+\begin{description}[style=nextline,leftmargin=1.35cm,labelwidth=1.1cm,font=\normalfont\bfseries]
+  \item[RQ1] How can the model, early exit, partition point, feature codec, execution destination, security policy, and fallback mode be represented and selected jointly?
+  \item[RQ2] How can high-percentile latency and prediction uncertainty be incorporated into feasibility checks before secondary optimization?
+  \item[RQ3] How do queueing, network variability, model-cache state, and hardware heterogeneity change the operating boundary between local and collaborative inference?
+  \item[RQ4] How much do progress monitoring, cancellation, admission control, selective replication, and safe local fallback improve continuity during failures?
+  \item[RQ5] What reporting and validation practices are required to connect inference performance with CPS-level timing and safety outcomes?
+\end{description}
+
+
+\section{Research Objectives}
+
+\begin{itemize}
+  \item Design a joint, deadline-aware LA-TinyFog orchestration framework.
+  \item Develop model-, hardware-, network-, queue-, cache-, trust-, and uncertainty-aware profiles.
+  \item Construct candidate generation, dominance pruning, hard-constraint filtering, and lexicographic ranking mechanisms.
+  \item Implement runtime assurance with progress monitoring, cancellation, recovery, and safe local fallback.
+  \item Validate the framework through calibrated simulation, physical testbeds, and hardware-in-the-loop experiments.
+\end{itemize}
+
+
+\section{Research Significance and Motivation}
+
+The study addresses the intersection of mature TinyML optimization, increasingly sophisticated collaborative inference, and fog resource management. Its importance lies in treating deadlines, safety, privacy, reliability, and degraded operation as system constraints rather than optional weighted objectives. The resulting framework is intended to identify when collaboration is beneficial, when local execution is safer, and when a task should be rejected or degraded rather than dispatched to an infeasible path.
+
+\section{Expected Contribution}
+
+The expected contribution is a feasibility-first orchestration architecture that integrates model and infrastructure decisions, quantifies uncertainty, preserves a minimum safe local capability, and reports distributional timing and control-level outcomes. It also provides a reproducible profiling, calibration, and validation protocol.
+
+\section{Research Time Plan}
+
+\begin{table}[H]
+\centering
+\caption{Research Time Plan}
+\label{tab:time-plan}
+\small
+\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{black!3}{white}
+\begin{tabularx}{\textwidth}{L M{1.65cm} L}
+\hline
+\rowcolor{SUgreen} \textbf{Activity} & \textbf{Months} & \textbf{Main Output} \\ \hline
+Requirements, literature consolidation, and hazard/deadline semantics & 1-2 & Approved specification and research questions \\ \hline
+Hardware, model, network, queue, and cache profiling & 2-4 & Profile repository with provenance \\ \hline
+LA-TinyFog framework and simulator implementation & 4-7 & Working prototype and calibrated simulator \\ \hline
+Confirmatory experiments and ablations & 7-9 & Comparative results and statistical analysis \\ \hline
+Physical/HIL validation and failure tests & 9-10 & Control-level and recovery evidence \\ \hline
+Writing, internal review, and artifact release & 10-12 & Final thesis and reproducibility package \\ \hline
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+
+\section{Thesis Organization and Summary}
+
+Chapter 2 reviews enabling technologies and the 37-paper evidence base. Chapter 3 presents the taxonomy and system requirements. Chapter 4 defines the methodology, variables, metrics, validity safeguards, and data-collection plan. Chapter 5 presents the proposed model and formal decision procedure. Chapter 6 specifies experiments, baselines, scenarios, hypotheses, and analysis. Chapter 7 states expected contributions, conclusion, and future work.

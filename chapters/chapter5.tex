@@ -1,0 +1,94 @@
+\proposalchapter{Proposed LA-TinyFog Model}
+
+\section{Overview and Reference Architecture}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\scriptsize,node distance=2.8mm]
+\node[draw=SUdarkblue,fill=SUgreen!55,rounded corners,text width=3.15cm,minimum height=5.8cm,align=left] (state) {\textbf{OBSERVED STATE}\\[2mm]Queue and cache\\RTT and loss\\Energy and thermal\\Model version\\Telemetry age};
+\node[draw=SUdarkblue,fill=SUgreen!55,rounded corners,text width=3.15cm,minimum height=5.8cm,align=left,right=8.55cm of state] (constraints) {\textbf{CONSTRAINTS}\\[2mm]Deadline and slack\\Minimum accuracy\\Privacy and trust\\Reliability\\Fallback semantics};
+\node[draw=SUdarkblue,fill=SUcyan!45,rounded corners,text width=7.2cm,align=center,right=8mm of state] (cloud) {\textbf{Cloud \& Lifecycle Services}\\Model training; versioning; global optimization; long-term analytics};
+\node[draw=SUdarkblue,fill=SUcyan!35,rounded corners,text width=7.2cm,align=center,below=of cloud] (fog) {\textbf{Fog Intelligence}\\Partition completion; model cache; queue monitoring; node selection; recovery};
+\node[draw=SUdarkblue,fill=SUcyan!25,rounded corners,text width=7.2cm,align=center,below=of fog] (edge) {\textbf{Tiny Edge AI}\\Sensing; preprocessing; compact models; early exits; feature encoding; local fallback};
+\node[draw=SUdarkblue,fill=black!6,rounded corners,text width=7.2cm,align=center,below=of edge] (cps) {\textbf{Physical CPS}\\Sensors; actuators; plant dynamics; safety controller; deadline semantics};
+\draw[-{Stealth},SUdarkblue] (cps)--(edge); \draw[-{Stealth},SUdarkblue] (edge)--(fog); \draw[-{Stealth},SUdarkblue] (fog)--(cloud);
+\node[draw=SUred,fill=SUgreen!50,rounded corners,text width=14.9cm,align=center,below=5mm of cps] (plane) {\textbf{CROSS-LAYER ASSURANCE AND ORCHESTRATION PLANE}\\Context monitoring; candidate generation; hard-constraint filtering; ranking; dispatch; progress monitoring; cancellation/recovery; recalibration};
+\draw[-{Stealth},SUred] (plane.north)--(cps.south);
+\end{tikzpicture}
+\caption{Proposed LA-TinyFog Reference Architecture}
+\label{fig:architecture}
+\end{figure}
+\FloatBarrier
+
+The physical CPS supplies sensor observations, deadlines, criticality, and fallback semantics. Tiny Edge AI performs sensing, preprocessing, compact inference, local exits, feature encoding, and emergency fallback. Fog intelligence completes partitioned inference, manages queues and model caches, selects nodes, and supports recovery. Cloud services support training, global optimization, versioning, and non-critical analytics. A separate assurance and orchestration plane observes state and controls plan selection.
+
+\section{State and Execution-Plan Representation}
+
+Task state includes input size, model candidates, deadline, criticality, minimum accuracy, privacy policy, and fallback semantics. Device state includes memory, load, accelerator, energy, thermal state, queue, and model versions. Network state includes bandwidth, RTT, loss, variability, and expected connection duration. Fog state includes queues, caches, accelerators, co-tenant interference, trust, and failure history. Each observation carries a timestamp and confidence.
+
+\begin{equation}
+P=\{\text{model, exit, partition, destination, codec, security policy, fallback}\}.
+\label{eq:plan}
+\end{equation}
+
+\section{Candidate Generation and Dominance Pruning}
+
+Candidate generation proceeds hierarchically: remove models that fail memory or minimum accuracy; retain only supported exits and partitions; restrict destinations by runtime compatibility, trust, and residency; then attach codec and security options. A plan is dominated when another has no worse deadline risk, energy, accuracy, bandwidth, reliability, and cost, with at least one strict improvement. Diverse alternatives are retained when they use independent failure paths.
+
+\section{Feasibility Filtering}
+
+Hard constraints are checked before optimization. Memory includes model segments, runtime workspace, activation buffers, and communication buffers. Compatibility includes model version, operator support, preprocessing, and feature format. Privacy and trust restrict the movement of raw data and features. Reliability requires a completion probability appropriate to task criticality. Timing uses a high-percentile estimate plus a margin that increases with telemetry age, prediction error, and criticality.
+
+\begin{equation}
+Q_{0.99}\!\left[L(P\mid s)\right]+\Delta_u(s,k)\leq D_i.
+\label{eq:deadline-risk}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+\mathrm{Memory}(P)&\leq \mathrm{Memory}_{\mathrm{available}},\\
+\mathrm{Accuracy}(P)&\geq A_{\min},\\
+\mathrm{Reliability}(P)&\geq R_{\min}.
+\end{aligned}
+\label{eq:hard-constraints}
+\end{equation}
+
+\section{Candidate Ranking}
+
+After filtering, feasible plans are ranked lexicographically. Protective tasks first maximize conservative slack and reliability, then minimize device energy, communication, and monetary cost. Lower-criticality tasks may prioritize energy after satisfying all hard constraints. Switching penalties and minimum residence times discourage oscillation when two plans have similar predicted utility.
+
+\section{Runtime Assurance and Recovery}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2.6mm,every node/.style={font=\scriptsize}]
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUcyan!24, text width=.89\textwidth, inner sep=4.5pt] (r1) {\textbf{1. Context monitoring}\quad Collect deadline, criticality, queue, cache, network, energy, trust, and telemetry-age state.};
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUcyan!24, text width=.89\textwidth, inner sep=4.5pt, below=of r1] (r2) {\textbf{2. Candidate generation}\quad Combine compatible models, exits, partitions, codecs, destinations, security policies, and fallback modes.};
+\draw[-{Stealth[length=2.2mm]},SUred] (r1.south)--(r2.north);
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUcyan!24, text width=.89\textwidth, inner sep=4.5pt, below=of r2] (r3) {\textbf{3. Feasibility filtering}\quad Reject plans that violate memory, compatibility, privacy, minimum accuracy, reliability, or deadline risk.};
+\draw[-{Stealth[length=2.2mm]},SUred] (r2.south)--(r3.north);
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUcyan!24, text width=.89\textwidth, inner sep=4.5pt, below=of r3] (r4) {\textbf{4. Ranking and dispatch}\quad Rank feasible plans by slack, energy, bandwidth, and cost; dispatch the selected plan.};
+\draw[-{Stealth[length=2.2mm]},SUred] (r3.south)--(r4.north);
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUcyan!24, text width=.89\textwidth, inner sep=4.5pt, below=of r4] (r5) {\textbf{5. Progress monitoring}\quad Track elapsed time, queueing, transmission, confidence, and remaining slack after dispatch.};
+\draw[-{Stealth[length=2.2mm]},SUred] (r4.south)--(r5.north);
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUcyan!24, text width=.89\textwidth, inner sep=4.5pt, below=of r5] (r6) {\textbf{6. Runtime response}\quad Complete and log when feasible; otherwise cancel, reroute, replicate, reject, or activate safe local fallback.};
+\draw[-{Stealth[length=2.2mm]},SUred] (r5.south)--(r6.north);
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUcyan!24, text width=.89\textwidth, inner sep=4.5pt, below=of r6] (r7) {\textbf{7. Feedback and recalibration}\quad Store predicted versus observed outcomes and update profiles and uncertainty margins.};
+\draw[-{Stealth[length=2.2mm]},SUred] (r6.south)--(r7.north);
+\end{tikzpicture}
+\caption{Decision and Runtime-Assurance Flow}
+\label{fig:runtime-flow}
+\end{figure}
+\FloatBarrier
+
+Dispatch does not end orchestration. The monitor tracks elapsed time, transmission progress, queue delay, remaining slack, and confidence. When feasibility changes, the system may use a local exit, cancel remote work, reroute, replicate high-criticality requests, reject best-effort work, or activate a verified safe controller. Logs record predicted and observed cost, rejection reason, selected path, fallback, and model version.
+
+\section{Algorithmic Blueprint}
+
+\begin{enumerate}
+  \item Observe timestamped task and system state with uncertainty.
+  \item Generate compatible, policy-compliant plans and prune dominated options while retaining diverse failure alternatives.
+  \item Reject plans violating memory, compatibility, privacy, minimum accuracy, reliability, or deadline-risk constraints.
+  \item Rank feasible plans by conservative slack, energy, communication, and cost.
+  \item Dispatch and monitor progress; cancel, reroute, replicate, reject, or fall back when feasibility is lost, then update profiles while keeping safety and policy enforcement outside the adaptive ranker.
+\end{enumerate}
+

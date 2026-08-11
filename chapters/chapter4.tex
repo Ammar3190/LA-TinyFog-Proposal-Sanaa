@@ -1,0 +1,108 @@
+\proposalchapter{Research Methodology}
+
+\section{Overview and Research Design}
+
+The research combines design science, quantitative experimentation, and iterative system development. Design science is used to construct the LA-TinyFog artifact; quantitative experiments compare it with local, remote, static, heuristic, learning-based, and oracle baselines. Iterative profiling and calibration refine the implementation before confirmatory evaluation.
+
+\section{Data Collection and Profiling}
+
+Collected data will include model architecture and version; exit and partition candidates; segment latency distributions; activation and codec sizes; peak memory; device and infrastructure energy; network bandwidth, RTT, loss, and variability; queue discipline and occupancy; model-cache state; cold-start cost; telemetry age; trust status; orchestration overhead; accuracy and calibration; failures, recovery, and fallback outcomes. Every record will include hardware, software, compiler/runtime, power mode, date, and measurement provenance.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=3.2mm, every node/.style={font=\small}]
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUgreen!55, text width=.88\textwidth, inner sep=5pt] (s1) {\textbf{1. Problem formulation and requirements}\quad Extract deadlines, safety, privacy, reliability, and fallback constraints from the evidence base.};
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUgreen!55, text width=.88\textwidth, inner sep=5pt, below=of s1] (s2) {\textbf{2. Baselines and profiling}\quad Measure model segments, exits, activation sizes, energy, networks, queues, caches, and cold starts.};
+\draw[-{Stealth[length=2.4mm]},SUdarkblue] (s1.south)--(s2.north);
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUgreen!55, text width=.88\textwidth, inner sep=5pt, below=of s2] (s3) {\textbf{3. LA-TinyFog design}\quad Generate plans, filter infeasible plans, rank feasible alternatives, and define fallback.};
+\draw[-{Stealth[length=2.4mm]},SUdarkblue] (s2.south)--(s3.north);
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUgreen!55, text width=.88\textwidth, inner sep=5pt, below=of s3] (s4) {\textbf{4. Simulator calibration}\quad Verify event logic and calibrate against held-out physical measurements.};
+\draw[-{Stealth[length=2.4mm]},SUdarkblue] (s3.south)--(s4.north);
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUgreen!55, text width=.88\textwidth, inner sep=5pt, below=of s4] (s5) {\textbf{5. Confirmatory experiments}\quad Replay workloads across nominal, stressed, and failure conditions.};
+\draw[-{Stealth[length=2.4mm]},SUdarkblue] (s4.south)--(s5.north);
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUgreen!55, text width=.88\textwidth, inner sep=5pt, below=of s5] (s6) {\textbf{6. Physical/HIL validation}\quad Measure deadline misses, recovery, energy, and control-level consequences.};
+\draw[-{Stealth[length=2.4mm]},SUdarkblue] (s5.south)--(s6.north);
+\node[draw=SUdarkblue, rounded corners=2pt, fill=SUgreen!55, text width=.88\textwidth, inner sep=5pt, below=of s6] (s7) {\textbf{7. Analysis and reproducibility}\quad Perform statistical comparison, ablation, validity analysis, and artifact release.};
+\draw[-{Stealth[length=2.4mm]},SUdarkblue] (s6.south)--(s7.north);
+\end{tikzpicture}
+\caption{Research Methodology Framework}
+\label{fig:methodology-framework}
+\end{figure}
+\FloatBarrier
+
+\section{Variables and Experimental Factors}
+
+\begin{table}[H]
+\centering
+\caption{Variables and Experimental Factors}
+\label{tab:variables}
+\small
+\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{black!3}{white}
+\begin{tabularx}{\textwidth}{M{3.2cm} L}
+\hline
+\rowcolor{SUgreen} \textbf{Category} & \textbf{Variables / Levels} \\ \hline
+Independent variables & Orchestration policy; model/exit/partition/codec; destination; deadline tightness; workload arrival rate; network state; fog load; cache state; failure and privacy policy \\ \hline
+Dependent variables & p95/p99 latency; DMR; severe lateness; energy; bytes; path-specific accuracy; rejection; recovery time; unsafe-state duration; orchestration overhead \\ \hline
+Controlled variables & Input trace, model version, preprocessing, random seed, hardware power mode, runtime/compiler, security configuration, and measurement boundary \\ \hline
+Blocking/stratification & Device class, model family, workload class, nominal/stressed/failure regime, and criticality level \\ \hline
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+
+\section{Methodological Phases}
+
+\begin{enumerate}
+  \item Define task semantics: absolute deadline, criticality, minimum accuracy, maximum staleness, privacy/trust rules, and fallback behavior.
+  \item Profile devices, model paths, activation/codec sizes, memory, energy, networks, queues, cache/cold-start behavior, and security overhead.
+  \item Implement plan manifests, candidate generation, dominance pruning, feasibility filtering, ranking, dispatch, monitoring, cancellation, and fallback.
+  \item Verify the discrete-event simulator with unit tests and analytically known cases; calibrate against physical data and validate on held-out measurements.
+  \item Run pilot screening to identify infeasible ranges, saturation regions, missing baselines, and logging defects; freeze primary outcomes after the pilot.
+  \item Conduct confirmatory paired experiments across nominal, stressed, and failure regimes with repeated seeds and replayed traces.
+  \item Perform physical and HIL validation, validity analysis, reproducibility audit, and artifact packaging.
+\end{enumerate}
+
+
+\section{Performance Metrics}
+
+\begin{table}[H]
+\centering
+\caption{Performance Metrics}
+\label{tab:metrics}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{black!3}{white}
+\begin{tabularx}{\textwidth}{M{2.5cm} L L}
+\hline
+\rowcolor{SUgreen} \textbf{Dimension} & \textbf{Primary Measures} & \textbf{Interpretation} \\ \hline
+Timing & mean/median, p95, p99, maximum, jitter, DMR, lateness & Predictability across a stated sensing-to-actuation boundary \\ \hline
+Energy/resources & device/infrastructure energy, peak SRAM/flash, CPU/accelerator occupancy & Cost of completed useful inference, including encoding and radio \\ \hline
+Accuracy & class-specific precision/recall, calibration, path-specific accuracy & Whether adaptation preserves application-specific minimum quality \\ \hline
+Reliability & completion probability, rejection, recovery time, degraded completion & Continuity under node/link/cache/telemetry faults \\ \hline
+Control utility & detection delay, unsafe-state duration, overshoot/settling or domain-equivalent & Physical value of a timely and correct inference \\ \hline
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+
+The principal timing measures include the deadline-miss ratio and the full sensing-to-actuation latency boundary:
+\begin{equation}
+\mathrm{DMR}=\frac{\text{missed deadlines}}{\text{admitted requests}}.
+\label{eq:dmr}
+\end{equation}
+\begin{equation}
+\begin{split}
+L={}&L_{\mathrm{sense}}+L_{\mathrm{pre}}+L_{\mathrm{edge}}+L_{\mathrm{encode}}+L_{\mathrm{uplink}}+L_{\mathrm{queue}}\\
+&+L_{\mathrm{fog}}+L_{\mathrm{cloud}}+L_{\mathrm{downlink}}+L_{\mathrm{act}}+L_{\mathrm{orch}}.
+\end{split}
+\label{eq:latency-boundary}
+\end{equation}
+
+\section{Statistical Analysis}
+
+The same workload traces will be replayed across policies to support paired comparisons. Primary analyses will report 95\% confidence intervals and effect sizes, not significance alone. Depending on distribution and pairing, analysis will use paired t-tests or Wilcoxon signed-rank tests, bootstrap intervals for p99 and DMR, factorial or mixed-effects models for interactions, and rank correlation for simulator-hardware policy ordering. The significance level will be $\alpha$ = 0.05 with multiplicity control for families of secondary comparisons.
+
+\section{Validity, Reproducibility, and Ethics}
+
+Internal validity will be protected through paired traces, randomized execution order, warm/cold separation, calibrated instruments, and explicit ablations. Construct validity requires a complete timing boundary and path-specific accuracy. External validity will be bounded to the tested hardware, models, networks, and CPS classes. Reproducibility artifacts will include profiles, traces, seeds, manifests, configurations, raw logs, scripts, simulator tests, and a data dictionary. No claim of certification will be made; HIL results will be reported only within tested assumptions.

@@ -1,0 +1,99 @@
+\proposalchapter{Planned Experiments and Analysis}
+
+\section{Overview}
+
+Experiments will identify the operating regions in which collaboration helps, when local inference is preferable, and when no plan should be admitted. Results will distinguish nominal, stressed, and failure regimes and will avoid pooling incompatible hardware or workload conditions into a universal ranking.
+
+\section{Minimum Experimental Testbed}
+
+\begin{table}[H]
+\centering
+\caption{Minimum Experimental Testbed}
+\label{tab:testbed}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{black!3}{white}
+\begin{tabularx}{\textwidth}{M{2.4cm} L L}
+\hline
+\rowcolor{SUgreen} \textbf{Component} & \textbf{Minimum Specification / Range} & \textbf{Collected Evidence} \\ \hline
+Tiny Edge tier & MCU-class device and resource-constrained embedded/SBC target & Segment latency, SRAM/flash, energy, exits, activation sizes \\ \hline
+Fog tier & At least two heterogeneous CPU/accelerator nodes with controllable co-tenant load & Queue, cache, cold start, execution, saturation, failure \\ \hline
+Network & Configurable 1-100 Mbps, 5-100 ms RTT, 0-5\% loss, outage and burst profiles & Transfer distribution, retransmission, age, telemetry freshness \\ \hline
+Workloads & At least one image DNN and one streaming time-series DNN with local-safe and remote-enhanced paths & Accuracy, calibration, exit depth, partition/codec behavior \\ \hline
+CPS/HIL case & Plant model or physical process with defined deadline and degraded mode & Detection/control delay and unsafe-state or domain-equivalent outcome \\ \hline
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+
+\section{Baselines and Scenarios}
+
+\begin{table}[H]
+\centering
+\caption{Baselines and Scenarios}
+\label{tab:baselines}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{black!3}{white}
+\begin{tabularx}{\textwidth}{L L L}
+\hline
+\rowcolor{SUgreen} \textbf{Baseline Set} & \textbf{Purpose} & \textbf{Stress / Failure Scenarios} \\ \hline
+Local-only; fog-only; cloud-only & Quantify autonomy and remote capacity under the same accuracy threshold & Stable nominal operation and deadline sweep \\ \hline
+Best static split; nearest node & Separate adaptation from favorable nominal configuration & Variable bandwidth, RTT, loss, and mobility/handover where applicable \\ \hline
+Mean-latency and queue-aware heuristics & Test value beyond simple point prediction and measured queues & Bursty arrivals, near saturation, cache misses, and cold starts \\ \hline
+Learning-based ranker without safety filter & Measure adaptation and assurance contribution separately & Distribution shift, stale/malicious telemetry, and policy changes \\ \hline
+Offline oracle and ablated LA-TinyFog & Lower bound and attribution of each component & Fog-node failure, privacy restrictions, multi-model interference, and fallback \\ \hline
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+
+\section{Repetitions and Logging}
+
+Each stochastic configuration will use at least 30 independent seeds or repeated trace blocks. Identical traces will be replayed across policies. Every request log will record input identifier, selected plan, state age, prediction interval, constraint checks, queue/cache state, observed timing breakdown, energy, correctness, rejection, recovery, and fallback.
+
+\section{Research Hypotheses}
+
+\begin{description}[style=nextline,leftmargin=1.2cm,labelwidth=.95cm,font=\normalfont\bfseries]
+  \item[H1] Joint model-partition-node orchestration reduces DMR relative to local-only, fog-only, cloud-only, and static-split baselines.
+  \item[H2] Queue-aware selection reduces p99 latency relative to nearest-node and minimum-mean-latency selection.
+  \item[H3] Uncertainty-aware feasibility filtering reduces severe lateness relative to filtering based only on point predictions.
+  \item[H4] Adaptive exits reduce device energy while preserving task- or class-specific minimum recall.
+  \item[H5] Joint split and codec selection reduces transmitted bytes without increasing end-to-end latency under bandwidth-constrained conditions.
+  \item[H6] Explicit cancellation, recovery, and fallback improve completed safe actions and recovery time during node and link failures.
+  \item[H7] Model-cache-aware scheduling reduces cold-start deadline misses under multi-model workloads.
+  \item[H8] A calibrated simulator preserves policy ranking observed on held-out physical hardware.
+\end{description}
+
+
+\section{Statistical Analysis Plan}
+
+\begin{table}[H]
+\centering
+\caption{Statistical Analysis Plan}
+\label{tab:statistical-plan}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{black!3}{white}
+\begin{tabularx}{\textwidth}{M{2.25cm} L L}
+\hline
+\rowcolor{SUgreen} \textbf{Question / Hypothesis} & \textbf{Primary Outcome} & \textbf{Analysis} \\ \hline
+H1 & DMR by replayed trace & Paired comparison, bootstrap 95\% CI, effect size \\ \hline
+H2 & p99 latency by load regime & Percentile bootstrap and policy $\times$ load interaction \\ \hline
+H3 & severe lateness and rejection & Prediction-interval coverage, paired DMR/lateness comparison \\ \hline
+H4 & energy subject to minimum recall & Constrained comparison across input-difficulty and drift regimes \\ \hline
+H5 & latency-bytes-accuracy trade-off & Pareto-front and dominance analysis by bandwidth \\ \hline
+H6-H7 & safe completion, recovery, cache miss & Failure-event analysis, survival/time-to-recovery, paired rates \\ \hline
+H8 & hardware versus simulator ranking & Spearman/Kendall rank correlation and error intervals \\ \hline
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+
+\section{Reporting and Interpretation}
+
+Results will report timing boundaries, distributions, hardware/software versions, workload and network conditions, accuracy thresholds, energy instrumentation, failure behavior, and orchestration overhead. Negative results are retained: conditions in which collaboration is slower, less reliable, or more energy-intensive are part of the operating-boundary contribution. No quantitative improvement is claimed at proposal stage.
+
+\section{Summary}
+
+The experiment plan compares LA-TinyFog against credible local, remote, static, heuristic, learning, and oracle alternatives under controlled variability, saturation, privacy, and failure conditions.

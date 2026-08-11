@@ -1,0 +1,73 @@
+\proposalchapter{Taxonomy and System Requirements}
+
+\section{Taxonomy}
+
+\begin{figure}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{L L L L L}
+\hline
+\rowcolor{SUgreen}\multicolumn{5}{c}{\textbf{Tiny Edge AI--Fog Integration}} \\ \hline
+\rowcolor{SUgreen} \textbf{Inference strategy} & \textbf{Partitioning} & \textbf{Orchestration} & \textbf{Objectives} & \textbf{Deployment} \\ \hline
+Local TinyML & Whole task & Static rule & Deadline risk & Device-only \\ \hline
+Full offloading & DNN layer & Heuristic & Energy & Device-Fog \\ \hline
+Split inference & DAG subgraph & Optimization & Accuracy & End-Edge-Cloud \\ \hline
+Early exit & Branch / exit & Online learning & Bandwidth & Cooperative Edge \\ \hline
+Cooperative inference & Multi-model pipeline & Reinforcement learning & Privacy \& reliability & Full continuum \\ \hline
+\end{tabularx}
+\caption{Taxonomy of Tiny Edge AI--Fog Integration}
+\label{fig:taxonomy}
+\end{figure}
+\FloatBarrier
+
+The taxonomy treats inference strategy, partition granularity, orchestration, objective, and deployment as interacting plan dimensions. Fine granularity increases flexibility but also profiling, synchronization, and reconfiguration overhead. Learning-based methods improve adaptation but require safe constraints and reliable state estimation.
+
+\section{Functional and Non-Functional Requirements}
+
+\begin{table}[H]
+\centering
+\caption{System Requirements}
+\label{tab:system-requirements}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{black!3}{white}
+\begin{tabularx}{\textwidth}{M{2.65cm} L L}
+\hline
+\rowcolor{SUgreen} \textbf{Requirement} & \textbf{Minimum Condition} & \textbf{Proposed Mechanism} \\ \hline
+Timing & High-percentile completion plus uncertainty margin before the absolute deadline & Quantile prediction, slack reservation, and progress monitoring \\ \hline
+Accuracy & Path-specific task/class threshold & Model/exit eligibility and calibrated confidence \\ \hline
+Memory & Segments, runtime workspace, and communication buffers fit concurrently & Hardware- and version-aware profile check \\ \hline
+Privacy/security & Placement, residency, integrity, and trust policy satisfied & Policy-constrained candidate generation and security-cost profile \\ \hline
+Reliability & Required completion probability and defined degraded mode & Diverse alternatives, selective replication, and local fallback \\ \hline
+Lifecycle & Compatible model version, operators, feature format, and cache state & Versioned manifests, staged rollout, and rollback support \\ \hline
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+
+\section{Domain-Specific Requirements}
+
+\begin{table}[H]
+\centering
+\caption{Domain-Specific Requirements}
+\label{tab:domain-requirements}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{black!3}{white}
+\begin{tabularx}{\textwidth}{M{2.55cm} L L L}
+\hline
+\rowcolor{SUgreen} \textbf{CPS Domain} & \textbf{Local Capability} & \textbf{Fog Role} & \textbf{Critical Validation Gap} \\ \hline
+Industrial automation & Anomaly screening and safe protection path & Cross-machine diagnosis and richer classification & Co-tenant load, failure, and process-level consequences \\ \hline
+Transportation & Collision-critical perception and stabilization & Cooperative perception and roadside context & Mobility, handover, synchronization, and feature age \\ \hline
+Healthcare/wearables & Continuous screening and emergency alert & Multimodal confirmation and local aggregation & Calibration, subgroup effects, privacy, and false-negative risk \\ \hline
+Smart grid/buildings & Verified protection/control path & Regional coordination and optimization & Interference with legacy real-time tasks \\ \hline
+Environmental monitoring & Event detection and data reduction & Gateway aggregation and long-horizon analytics & Long-duration energy and intermittent connectivity \\ \hline
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+
+\section{Architectural Principle and Summary}
+
+The data plane and orchestration/assurance plane are separated. Devices retain authority to continue in a safe local mode. Remote execution is accepted only when deadline slack, model compatibility, trust, reliability, and policy conditions are jointly satisfied. This principle supports graceful degradation rather than best-effort dependence on fog or cloud resources.

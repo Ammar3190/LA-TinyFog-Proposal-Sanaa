@@ -1,0 +1,25 @@
+\proposalchapter{Expected Contributions and Conclusion}
+
+\section{Expected Scientific and Technical Contributions}
+
+\begin{itemize}
+  \item A unified, version-aware execution-plan model spanning model, exit, partition, codec, destination, security, and fallback.
+  \item A high-percentile, uncertainty-aware feasibility filter that separates hard constraints from preferences.
+  \item A model-aware fog task representation including queues, caches, activations, accuracy, trust, lifecycle, and fallback semantics.
+  \item Runtime assurance with progress monitoring, cancellation, admission control, selective replication, recovery, and local degraded operation.
+  \item A calibrated profiling-simulation-HIL validation pipeline and a reproducible reporting checklist.
+  \item Empirical operating boundaries showing when collaboration helps, when local inference is superior, and when a task should be rejected.
+\end{itemize}
+
+
+\section{Conclusion}
+
+Tiny Edge AI and fog computing can jointly support latency-critical CPS, but collaboration is beneficial only when device computation, activation transmission, queues, model caches, security, reliability, and remaining deadline slack are evaluated together. The central research problem is not a static choice of where inference should run, but how a constrained system should select and revise a safe execution plan under uncertainty. LA-TinyFog addresses this problem by filtering infeasible plans before optimization, monitoring execution after dispatch, and preserving a minimum safe local capability.
+
+\section{Future Work}
+
+Beyond the proposed evaluation, future work may extend the framework to certified prevalidated plan sets, hardware-enforced temporal isolation, privacy-leakage profiles for intermediate features, mobility-aware age-of-information, long-duration energy and drift studies, and field pilots with domain partners. These extensions depend on the evidence and operating boundaries established by the proposed research.
+
+\section{Final Summary}
+
+The proposal provides a complete path from evidence synthesis and taxonomy to formal orchestration, runtime assurance, and reproducible experimental validation. Its success will be judged by dependable deadline satisfaction and safe behavior, not by isolated average inference speed.

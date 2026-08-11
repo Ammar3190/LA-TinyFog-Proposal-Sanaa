@@ -1,0 +1,83 @@
+\proposalchapter{Background and Literature Review}
+
+\section{Overview}
+
+This chapter defines the technical concepts used in the proposal and synthesizes the evidence base by mechanism, deployment layer, evaluation method, and unresolved dependency.
+
+\section{Tiny Edge AI and TinyML}
+
+Tiny Edge AI executes inference on constrained devices near sensors and actuators. TinyML is its most resource-limited form, targeting microcontroller-class platforms with limited SRAM, flash, compute throughput, and energy. Compact architectures, quantization, pruning, distillation, and embedded runtimes improve local feasibility, but they do not remove the tension among accuracy, latency, memory, battery life, and updateability \cite{b1,b2,b3,b4}.
+
+\section{Fog Computing and the Computing Continuum}
+
+Fog computing supplies intermediate compute, storage, queues, and networking between devices and the cloud. Proximity, local context, and resource pooling can reduce wide-area traffic, but physical closeness does not guarantee bounded service time when runtime contention, co-tenancy, model loading, and queueing dominate \cite{b5,b6,b7,b20}.
+
+\section{Collaborative Inference}
+
+Collaborative inference includes full offloading, split inference, early exits, cooperative multi-device execution, graph-aware partitioning, feature compression, model placement, and online orchestration \cite{b8,b9,b13,b14,b15,b16,b17,b18,b19,b21,b22,b23,b24,b25,b26,b27,b28,b29,b30,b31,b32,b33}. Split computing moves the model tail to a stronger node; early exits terminate confident samples; cooperative strategies distribute layers, branches, subgraphs, or users. Their costs are coupled to activation size, encoding, radio conditions, queues, cache state, and prediction stability.
+
+\section{CPS Timing, Safety, Security, and Reliability}
+
+Latency-critical CPS require more than improvements in average response time. Relevant outcomes include p95/p99 latency, jitter, deadline-miss ratio, lateness, rejection, recovery time, and control-level consequences. Intermediate features may leak information, fog nodes may be semi-trusted, and false resource reports can mislead orchestration. Security and reliability mechanisms therefore affect the feasible plan set and must be included in timing and energy profiles \cite{b10,b11,b12}.
+
+\section{Evidence-Base Distribution}
+
+\begin{table}[H]
+\centering
+\caption{Distribution of the 37-Paper Evidence Base}
+\label{tab:evidence-distribution}
+\small
+\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{black!3}{white}
+\begin{tabularx}{\textwidth}{L M{2.0cm}}
+\hline
+\rowcolor{SUgreen} \textbf{Research Area} & \textbf{Papers} \\ \hline
+TinyML and on-device intelligence & 6 \\ \hline
+Collaborative inference and continuum surveys & 5 \\ \hline
+Model partitioning, split computing, and cooperative execution & 16 \\ \hline
+Early-exit and adaptive inference & 3 \\ \hline
+Fog scheduling and resource orchestration & 3 \\ \hline
+CPS latency, security, and reliability & 4 \\ \hline
+Total & 37 \\ \hline
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+
+\section{Cross-Study Synthesis}
+
+\begin{table}[H]
+\centering
+\caption{Cross-Study Synthesis}
+\label{tab:cross-study}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{black!3}{white}
+\begin{tabularx}{\textwidth}{M{2.8cm} L L L}
+\hline
+\rowcolor{SUgreen} \textbf{Research Stream} & \textbf{Established Strength} & \textbf{Persistent Limitation} & \textbf{LA-TinyFog Response} \\ \hline
+TinyML & Local autonomy, compression, low raw-data transmission & Weak integration with queues and remote lifecycle & Profile local models/exits and preserve safe fallback \\ \hline
+Split inference & Flexible device-fog execution & Activation expansion, codec cost, and single-user assumptions & Joint split, codec, destination, and queue decision \\ \hline
+Graph/cooperative inference & Supports DAGs and pooled resources & Synchronization, fairness, and participant failures & Compatible plan templates and diverse alternatives \\ \hline
+Fog scheduling & Queue/load adaptation & DNN structure, exits, caches, and privacy abstracted & Model-aware task descriptors and hard constraints \\ \hline
+Learning-based policies & Adapts to changing conditions & Unsafe exploration, state drift, and limited assurance & Feasibility filter and independent runtime monitor \\ \hline
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+
+\section{Research Gaps}
+
+\begin{itemize}
+  \item Deadline semantics remain weak: soft, firm, and hard deadlines and the consequence of lateness are rarely distinguished.
+  \item Joint decision scope is incomplete: model, exit, partition, codec, fog node, security, and fallback are commonly optimized in separate studies.
+  \item State uncertainty and freshness are under-modeled despite rapidly changing queues, links, caches, and thermal states.
+  \item Failure-aware inference, cancellation, admission control, and degraded local modes are seldom evaluated.
+  \item Multi-model interference, model lifecycle, security overhead, and intermediate-feature privacy are weakly integrated.
+  \item Control-level validation and open, hardware-calibrated benchmarks remain limited.
+\end{itemize}
+
+
+\section{Summary}
+
+The literature supports adaptive collaboration, but its benefit is conditional. The unresolved problem is dependable joint orchestration under uncertain timing, resource, trust, and failure conditions.
